@@ -1,0 +1,69 @@
+arbiter: session s_c2c1329124a8
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   0%|          | 1/218 [00:00<00:27,  7.79it/s]Loading weights:   9%|▉         | 20/218 [00:00<00:02, 73.19it/s]Loading weights:  13%|█▎        | 29/218 [00:00<00:02, 69.25it/s]Loading weights:  22%|██▏       | 47/218 [00:00<00:01, 99.16it/s]Loading weights:  27%|██▋       | 58/218 [00:00<00:01, 97.84it/s]Loading weights:  31%|███       | 68/218 [00:00<00:01, 83.49it/s]Loading weights:  38%|███▊      | 83/218 [00:01<00:01, 77.49it/s]Loading weights:  47%|████▋     | 102/218 [00:01<00:01, 80.83it/s]Loading weights:  51%|█████     | 111/218 [00:01<00:01, 81.35it/s]Loading weights:  55%|█████▌    | 120/218 [00:01<00:01, 78.22it/s]Loading weights:  61%|██████▏   | 134/218 [00:01<00:00, 90.93it/s]Loading weights:  66%|██████▌   | 144/218 [00:01<00:00, 90.35it/s]Loading weights:  71%|███████   | 154/218 [00:01<00:00, 89.28it/s]Loading weights:  75%|███████▌  | 164/218 [00:01<00:00, 88.07it/s]Loading weights:  79%|███████▉  | 173/218 [00:02<00:00, 75.38it/s]Loading weights:  88%|████████▊ | 192/218 [00:02<00:00, 91.74it/s]Loading weights:  93%|█████████▎| 202/218 [00:02<00:00, 88.05it/s]Loading weights: 100%|██████████| 218/218 [00:02<00:00, 89.15it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+squad val: 300 QA, 1773 windows, 10 articles
+  encoded 512/1773
+  encoded 1024/1773
+  encoded 1536/1773
+  encoded 1773/1773
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2330.94it/s]
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 92/218 [00:00<00:00, 890.22it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1131.96it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 23324.48it/s]
+writer_search 0.17333333333333334
+rag_search 0.20333333333333334
+writer_oracle 0.18333333333333332
+rag_oracle 0.21333333333333335
+no_memory 0.013333333333333334
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+ "name": "squad",
+ "n": 300,
+ "db_chunks": 1773,
+ "answer_in_top4": 0.8866666666666667,
+ "writer_search": 0.17333333333333334,
+ "rag_search": 0.20333333333333334,
+ "writer_oracle": 0.18333333333333332,
+ "rag_oracle": 0.21333333333333335,
+ "no_memory": 0.013333333333333334
+}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 83/218 [00:00<00:00, 801.68it/s]Loading weights:  75%|███████▌  | 164/218 [00:00<00:00, 754.73it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 814.14it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+cadence: 3190 chunks from 42 files
+  encoded 512/3190
+  encoded 1024/3190
+  encoded 1536/3190
+  encoded 2048/3190
+  encoded 2560/3190
+  encoded 3072/3190
+  encoded 3190/3190
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18600.64it/s]
+arbiter: session s_d3240e525eff
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: whole-pieces4-375steps 16-19 until ~08:35; Waiting behind an older request (adaptive-loop: judge-exit-router-reset phase (10k steps total))
+arbiter: waiting: gpu held by looped-moe-pool-7827/adaptive-loop: judge-exit-router-reset phase (10k steps total) until ~09:00; Waiting behind an older request (heal_pieces: loop breaker 2: dense Qwen3.5-9B, 96 check prompts, greedy)
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: loop breaker 2: dense Qwen3.5-9B, 96 check prompts, greedy until ~09:35; Waiting behind an older request (heal_pieces: loop breaker 2: dense Qwen3.5-9B, 96 fresh prompts, greedy)
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: loop breaker 2: dense Qwen3.5-9B, 96 fresh prompts, greedy until ~10:00; Waiting behind an older request (heal_pieces: loop breaker 2: unedited, 36 collateral prompts (answers that repeat by right))
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: loop breaker 2: unedited, 36 collateral prompts (answers that repeat by right) until ~10:09; Waiting behind an older request (heal_pieces: loop breaker 2: breaker2, 36 collateral prompts (answers that repeat by right))
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: loop breaker 2: breaker2, 36 collateral prompts (answers that repeat by right) until ~10:22
+arbiter: session s_c168152989c4
+arbiter: waiting: Waiting behind an older request (Inkling 2: smoke, decode, prefill, bench and poll test on a quiet machine)
+arbiter: waiting: open-kernels-4023/Inkling 2: smoke, decode, prefill, bench and poll test on a quiet machine until ~11:18 is measuring
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   1%|▏         | 3/218 [00:00<00:20, 10.74it/s]Loading weights:   6%|▌         | 12/218 [00:00<00:15, 13.04it/s]Loading weights:   9%|▉         | 20/218 [00:01<00:16, 11.66it/s]Loading weights:  18%|█▊        | 39/218 [00:01<00:06, 26.99it/s]Loading weights:  26%|██▌       | 57/218 [00:02<00:03, 42.33it/s]Loading weights:  30%|██▉       | 65/218 [00:02<00:03, 46.15it/s]Loading weights:  39%|███▊      | 84/218 [00:02<00:02, 63.08it/s]Loading weights:  47%|████▋     | 102/218 [00:02<00:01, 72.57it/s]Loading weights:  55%|█████▍    | 119/218 [00:02<00:01, 77.82it/s]Loading weights:  63%|██████▎   | 137/218 [00:02<00:00, 89.56it/s]Loading weights:  71%|███████   | 155/218 [00:02<00:00, 92.26it/s]Loading weights:  80%|███████▉  | 174/218 [00:03<00:00, 98.38it/s]Loading weights:  88%|████████▊ | 192/218 [00:03<00:00, 102.16it/s]Loading weights: 100%|██████████| 218/218 [00:03<00:00, 64.19it/s] 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2316.72it/s]
+writer_search 0.15570934256055363
+rag_search 0.21107266435986158
+writer_oracle 0.17301038062283736
+rag_oracle 0.23183391003460208
+no_memory 0.006920415224913495
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+ "name": "cadence",
+ "n": 289,
+ "db_chunks": 3190,
+ "answer_in_top4": 0.8512110726643599,
+ "writer_search": 0.15570934256055363,
+ "rag_search": 0.21107266435986158,
+ "writer_oracle": 0.17301038062283736,
+ "rag_oracle": 0.23183391003460208,
+ "no_memory": 0.006920415224913495
+}
+=== done 11:18
