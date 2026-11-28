@@ -1,0 +1,53 @@
+=== phase 1 21:58
+arbiter: session s_8c80d9d429cb
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: whole-pieces4 top piece 28-31, 3600 s more until ~22:32; Waiting behind an older request (SDPA fault probe (Klein, 3 images, per-call kernel compare))
+arbiter: waiting: gpu held by code-5dbc/SDPA fault probe (Klein, 3 images, per-call kernel compare) until ~22:36; Waiting behind an older request (qwen36 Q6 head split 2 vs 4 vs q8)
+arbiter: waiting: Waiting behind an older request (qwen36 Q6 head split 2 vs 4 vs q8)
+arbiter: waiting: gpu held by code-5dbc/SDPA fault probe (Klein, 3 images, per-call kernel compare) until ~23:37; Waiting behind an older request (qwen36 Q6 head split 2 vs 4 vs q8)
+arbiter: waiting: Waiting behind an older request (qwen36 Q6 head split 2 vs 4 vs q8)
+arbiter: waiting: gpu held by code-5dbc/SDPA head-dim repro (seconds) until ~23:36; Waiting behind an older request (qwen36 Q6 head split 2 vs 4 vs q8)
+arbiter: waiting: Waiting behind an older request (qwen36 Q6 head split 2 vs 4 vs q8)
+arbiter: waiting: open-kernels-3e5e/qwen36 Q6 head split 2 vs 4 vs q8 until ~00:19 is measuring
+=== phase 2 00:57
+arbiter: session s_ea63a5bd03ed
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: whole-pieces4 multiple-choice benchmark until ~01:42; Waiting behind an older request (qwen36 Q6 head split 2 vs 4 vs q8)
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: whole-pieces4 multiple-choice benchmark until ~01:42; Waiting behind an older request (Klein base switch-step, phase B (finish pair 1, pair 2; math SDPA))
+arbiter: waiting: gpu held by code-5dbc/Klein base switch-step, phase B (finish pair 1, pair 2; math SDPA) until ~01:50
+=== phase 3 02:37
+arbiter: session s_03cca605cacf
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: whole-pieces4 GSM8K generations until ~03:52; Waiting behind an older request (Klein base switch-step, through pair 2 (math SDPA))
+arbiter: waiting: gpu held by code-5dbc/Klein base switch-step, through pair 2 (math SDPA) until ~03:34
+=== phase 4 04:10
+arbiter: session s_55349d8793d0
+arbiter: waiting: gpu held by code-5dbc/Klein base switch-step, through pair 3 (math SDPA) until ~04:35
+=== phase 5 05:27
+arbiter: session s_ea4eaa9b68ae
+arbiter: waiting: gpu held by code-5dbc/Klein base switch-step, through pair 4 (math SDPA) until ~05:52
+=== phase 6 06:47
+arbiter: session s_8680a4c48708
+arbiter: waiting: gpu held by code-5dbc/Klein base switch-step, through pair 5 (math SDPA) until ~07:12
+=== phase 7 08:06
+arbiter: session s_2241aee6daef
+arbiter: waiting: code-2030/bge-small vs Plan B CPU timing (5 min) until ~08:14 is measuring
+=== phase 8 09:02
+arbiter: session s_0d2aeced3173
+arbiter: waiting: gpu held by code-2030/Plan B refiner pilot: 40-step smoke until ~09:10; Waiting behind an older request (SDPA head-dim repro on torch nightly (seconds))
+arbiter: waiting: gpu held by code-5dbc/SDPA head-dim repro on torch nightly (seconds) until ~09:19; Waiting behind an older request (adaptive-loop: judge-exit-upcycle phase (10k steps total))
+arbiter: waiting: gpu held by looped-moe-pool-7827/adaptive-loop: judge-exit-upcycle phase (10k steps total) until ~09:46
+=== phase 9 10:10
+arbiter: session s_94055e773852
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: cache L11-23 (cache-L11-23) until ~10:55; Waiting behind an older request (adaptive-loop: judge-exit-upcycle phase (10k steps total))
+arbiter: waiting: gpu held by looped-moe-pool-7827/adaptive-loop: judge-exit-upcycle phase (10k steps total) until ~11:28; Waiting behind an older request (Plan B refiner pilot: 40-step smoke, math attention)
+arbiter: waiting: gpu held by code-2030/Plan B refiner pilot: 40-step smoke, math attention until ~11:25
+=== phase 10 12:03
+arbiter: session s_c92d04fcc6e8
+arbiter: waiting: Waiting behind an older request (qwen36 Q6 head vs q8 head, step trace (shipped set))
+arbiter: waiting: open-kernels-3e5e/qwen36 Q6 head vs q8 head, step trace (shipped set) until ~13:07 is measuring; Waiting behind an older request (heal_pieces: pieces4-shared640-k20-2400s 12-15)
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: pieces4-shared640-k20-2400s 12-15 until ~13:58; Waiting behind an older request (adaptive-loop: judge-exit-upcycle phase (10k steps total))
+arbiter: waiting: gpu held by looped-moe-pool-7827/adaptive-loop: judge-exit-upcycle phase (10k steps total) until ~14:23
+=== phase 11 14:31
+arbiter: session s_ba9d2c47c4eb
+arbiter: waiting: open-kernels-3e5e/qwen36 phlegm bench (shipped set: early up|gate + Q6 head) until ~15:01 is measuring; Waiting behind an older request (heal_pieces: pieces4-shared640-k20-2400s 16-19)
+arbiter: waiting: gpu held by manifold-compression-e4d6/heal_pieces: pieces4-shared640-k20-2400s 16-19 until ~15:37; Waiting behind an older request (adaptive-loop: judge-exit-upcycle phase (10k steps total))
+arbiter: waiting: gpu held by looped-moe-pool-7827/adaptive-loop: judge-exit-upcycle phase (10k steps total) until ~15:54
+=== finished 15:42
