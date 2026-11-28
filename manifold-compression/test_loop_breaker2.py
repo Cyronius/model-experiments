@@ -217,3 +217,12 @@ def test_dense_answers_come_from_the_model_with_the_router_off(tmp_path):
     rows = lb2.dense_answers(model, slim, Tok(), prompts, cfg)
     assert [r['arm'] for r in rows] == ['dense'] * 3 and not slim.on
     assert [r['tokens'] for r in lb2.dense_answers(model, slim, Tok(), prompts, cfg, batch=2)] == [r['tokens'] for r in rows]
+
+
+def test_changes_say_where_an_answer_leaves_the_unedited_one_and_what_it_writes():
+    row = lambda k, tokens, finished: {'id': f'p{k}', 'tokens': tokens, 'length': len(tokens), 'finished': finished}
+    base = [row(0, [1, 2, 3, 4], True), row(1, [1, 2, 3, 4], True), row(2, [1, 2, 3, 4], False)]
+    rows = [row(0, [1, 2, 3, 4], True), row(1, [1, 2], True), row(2, [1, 7, 3, 4, 5], True)]
+    out = lb2.changes(base, rows, Tok())
+    assert [(c['left_at'], c['writes']) for c in out[:2]] == [(None, None), (2, 'the end')]
+    assert out[2]['left_at'] == 1 and out[2]['writes'] == Tok().decode([7]) and out[2]['unedited'] == [4, False] and out[2]['arm'] == [5, True]

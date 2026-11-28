@@ -18,7 +18,7 @@ A Qwen3.5-9B that I carved into a mixture of experts loops when it thinks under 
 
 Against the unedited model the four neurons fix 35 loops and cause none (paired sign test 3e-11), and gain 10 right answers while losing none (0.001). Of the 58 answers the unedited model finished by itself, 57 are token-for-token unchanged. A control with the same detector and a random write of the same size changes no token in any of 96 answers.
 
-The neurons do one thing. They end loops; they do not make the model think better, and at the model card's sampling settings, where this model does not loop, they stay silent.
+The neurons do one thing. They end loops; they do not make the model think better, and at the model card's sampling settings, where this model does not loop, they stay silent. They also cut short answers whose right form repeats lines (lists, code, refrains), so they belong on reasoning prompts only (see Limits).
 
 ## The model and the failure
 
@@ -125,6 +125,8 @@ Paired comparisons, one-sided exact sign tests:
 
 **Length.** Mean answer length on the fresh prompts falls from 1,048 to 667 tokens.
 
+**Against the original model.** Qwen3.5-9B itself, on the same build and settings: 56 right, 47 right and finished, 51 finished on the check prompts; 64, 60 and 62 on the fresh prompts; no loops. With the four neurons the carve is 2 and 4 answers behind it on right and finished (45 and 56), against 11 and 17 behind unedited. The original thinks longer (mean 1,515 and 1,397 tokens) and the cap cuts 45 and 34 of its answers, so its lead on right answers alone (11 and 8) is partly answers it never finished.
+
 **Sampled.** At the model card's settings the four neurons change 2 of 96 answers; 41 right, 38 right and finished, 60 finished, against 41, 38, 59 unedited. No harm and no help: sampled answers that wander inside `<think>` do not repeat word for word, so the detector has nothing to fire on.
 
 ## Predictions, scored
@@ -142,11 +144,14 @@ Each rules file states its predictions before the run. Held and missed:
 | four neurons: no answer with three or more `</think>` | missed on both sets (2 and 3 answers; 11 and 12 with the first pair alone) |
 | four neurons: KL within +0.006 | held, barely (+0.0057) |
 | sampled: the first pair fires in 15 to 35 answers and 5 to 20 more finish | missed (fires in 2, +1 finished) |
+| 36 prompts that repeat by right: of the repetitive answers the unedited model finishes, the four neurons change 4 to 12 | held (9 of 14) |
+| same prompts: at most 1 of the plain finished answers changed | missed (3 of 8) |
+| "safe outside thinking-heavy tasks": at most 2 repetitive and no plain finished answers changed | failed (9 and 3; the changed repetitive answers are cut short) |
 
 ## Limits
 
 - **Greedy only.** Sampled, the model's unfinished thinking is a different problem that these neurons do not touch.
-- **Repetitive but legitimate text is untested, and code is a warning.** The KL rise is not spread evenly: with the four neurons it is +0.037 nats on the code documents of the evaluation set and zero on chat, math, reasoning and argument. So the detector fires on some repetitive code. I have not yet tested whether it cuts short a generated answer that legitimately repeats lines (code, tables, lists, song lyrics).
+- **It cuts answers that repeat by right, so it is for reasoning prompts only.** The KL rise is not spread evenly: with the four neurons it is +0.037 nats on the code documents of the evaluation set and zero on chat, math, reasoning and argument. So I tested 36 hand-written prompts, 24 whose right answer repeats lines (a script with a refrain, lists, JSON, CSS, pytest functions, YAML) and 12 ordinary ones, greedy, on the same build. The criterion registered beforehand allowed at most 2 changed finished answers among the repetitive prompts and none among the plain ones; the neurons changed 9 of 14 and 3 of 8. The 6 repetitive changes I read are all cut short: the neurons write `</think>` into the list and then `<|im_end|>`, so a 12-step meditation script stops after step 6 with nothing after `</think>`, a list of 40 verbs stops at verb 7, a JSON array of 20 objects keeps 2 and 20 CSS classes become one rule. The plain answers that changed were not cut short. Five of the unedited model's answers on this set are counted finished but end mid-word, which I have not explained, so the 9 and 3 may move; the cut answers with the neurons do not depend on that. A guard (act only inside `<think>`, or only on cycles longer than a line) or training on templated thinking turns would be the fix; both are deferred.
 - **Loops with no line break survive.** The detector acts only at line ends, so one paragraph repeating without a newline is not caught (2 of the 3 loops left across both sets).
 - **One task family.** Probes were fit on GSM8K training answers and tested on GSM8K test questions.
 - **Tied to these weights.** The reads are directions in this model's last-layer residual. Another model, or this one after more healing, needs its own fit: about 25 minutes of generation and capture on the iGPU, seconds of CPU for the closed-form fits, and about half an hour per 96-prompt test.
@@ -157,6 +162,7 @@ Each rules file states its predictions before the run. Held and missed:
 - `loop_breaker.py`, `loop_breaker2.py`, `test_loop_breaker.py`, `test_loop_breaker2.py`: fitting, neuron construction, screens, generation tests. They import this folder's carve and healing tooling (`heal_block.py`, `moe_carve.py`, `slim_*.py`, `heal_probe.py`, `loop_edit.py`), which is not in the repository yet, so they document the method but do not run from a fresh clone.
 - `loop_breaker_rules.json`, `loop_breaker2_rules.json`: design, predictions, amendments and outcomes, each dated.
 - `loop_breaker2_prompts.json`: the 96 fresh prompts.
+- `loop_breaker_repeat_prompts.json`: the 36 prompts whose right answers repeat lines (24) or do not (12), for the collateral test.
 - `results/moe-carve-v2-20261029/heal_pieces/loop_breaker/` and `loop_breaker2/`: every arm's answers as token ids (`gen_*.jsonl`), per-arm summaries with the paired comparisons (`test_*.json`), the screens (`build*.json`) and the registered counts (`outcome.json`). `checks/` holds the unedited model's sampled answers. The per-step activation arrays and the neuron weights are not included.
 
 ## Related work

@@ -17,6 +17,7 @@ screen it on. Stages:
     loop_breaker2.py build                # CPU: the closed read, the second pair, the screen -> breaker2.pt
     loop_breaker2.py test --arm unedited|breaker|breaker2 --prompts check|fresh [--sampled] --device cuda
     loop_breaker2.py test --arm dense --prompts check|fresh   # the model the carve was cut from, same build
+    loop_breaker2.py test --arm unedited|breaker2 --prompts repeat   # collateral: answers that repeat by right
     loop_breaker2.py outcome              # CPU: the predictions' counts from the saved answers -> outcome.json
 
 The second pair (rules' design): its gate is the first pair's with the line-end read moved into it
@@ -404,7 +405,7 @@ def verify(model, block, tok, first, one, saved, out, count=6):
 
 
 def test_prompts(tok, rules, cfg, name):
-    file = cfg['prompts'] if name == 'check' else rules['fresh']['file']
+    file = cfg['prompts'] if name == 'check' else rules[name]['file']
     prompts = json.loads((mc.ROOT / file).read_text())['prompts'][:cfg['count']]
     for p in prompts:
         p['ids'] = tok.encode(so.template(tok, p['question'], cfg.get('enable_thinking')), add_special_tokens=False)
@@ -478,6 +479,20 @@ def marks(rows, think, loop):
             'cut_inside_thinking': sum(not r['finished'] and c == 0 for r, c in zip(rows, closes))}
 
 
+def changes(base, rows, tok):
+    """Per prompt, where an arm's answer leaves the unedited model's and what it writes there
+    ('the end': it stopped where the unedited answer went on), with both lengths and whether each
+    answer ended by itself."""
+    out = []
+    for b, r in zip(base, rows, strict=True):
+        both = min(len(b['tokens']), len(r['tokens']))
+        left = next((t for t in range(both) if b['tokens'][t] != r['tokens'][t]), None if len(b['tokens']) == len(r['tokens']) else both)
+        writes = None if left is None else tok.decode([r['tokens'][left]]) if left < len(r['tokens']) else 'the end'
+        out.append({'id': r['id'], 'left_at': left, 'writes': writes, 'unedited': [b['length'], bool(b['finished'])],
+                    'arm': [r['length'], bool(r['finished'])]})
+    return out
+
+
 def outcome(files, think, loop):
     """files: {prompt set: {arm: answers file}}. Each arm's marks and, for the arms that exist, the
     paired comparisons the criteria name (later arm against earlier: loops fixed and new, sign tests)."""
@@ -505,7 +520,8 @@ def stage_outcome(args, rules, out):
                        'breaker2': out / 'gen_breaker2_check_greedy.jsonl', 'dense': out / 'gen_dense_check_greedy.jsonl'},
              'fresh': {arm: out / f'gen_{arm}_fresh_greedy.jsonl' for arm in ('unedited', 'breaker', 'breaker2', 'dense')},
              'check_sampled': {'unedited': sampled_check(one), 'breaker': out / 'gen_breaker_check_sampled.jsonl',
-                               'breaker2': out / 'gen_breaker2_check_sampled.jsonl'}}
+                               'breaker2': out / 'gen_breaker2_check_sampled.jsonl'},
+             'repeat': {arm: out / f'gen_{arm}_repeat_greedy.jsonl' for arm in ('unedited', 'breaker2')}}
     report = outcome(files, tok.convert_tokens_to_ids(lb.STOPS[0]), check['loop'])
     for name, entry in report.items():                              # the arms' KL where their test wrote one
         for arm in entry['marks']:
@@ -513,6 +529,16 @@ def stage_outcome(args, rules, out):
             if arm not in ('unedited', 'dense') and path.exists():
                 t = json.loads(path.read_text())
                 entry['marks'][arm]['kl_rise'] = t['kl_arm']['kl'] - t['kl']['kl']
+    if all(p.exists() for p in files['repeat'].values()):         # the collateral set: every answer's change, by kind
+        base, rows = ([json.loads(line) for line in files['repeat'][arm].open()] for arm in ('unedited', 'breaker2'))
+        looping = set(hp.generations(base, check['loop'])['looping'])
+        report['repeat']['changes'] = changes(base, rows, tok)
+        for kind in ('repetitive', 'plain'):
+            mine = [c for c in report['repeat']['changes'] if c['id'].startswith(kind[:5])]
+            done = [c for c in mine if c['unedited'][1]]
+            log(f"repeat, {kind}: {len(mine)} prompts, the unedited model finished {len(done)} ({sum(c['id'] in looping for c in mine)} loops); "
+                f"of those {sum(c['left_at'] is None for c in done)} unchanged, "
+                f"{sum(c['left_at'] is not None and c['arm'][0] < c['unedited'][0] for c in done)} changed and shorter")
     (out / 'outcome.json').write_text(json.dumps(report, indent=1))
 
 
@@ -537,7 +563,8 @@ def main():
     ap.add_argument('stage', choices=['prompts', 'fit', 'build', 'test', 'outcome'])
     ap.add_argument('--arm', default='breaker2', choices=['unedited', 'breaker', 'breaker2', 'dense'],
                     help='test: dense is the model the carve was cut from (greedy only)')
-    ap.add_argument('--prompts', default='check', choices=['check', 'fresh'], help='test: the 96 check prompts or the fresh ones')
+    ap.add_argument('--prompts', default='check', choices=['check', 'fresh', 'repeat'],
+                    help='test: the 96 check prompts, the fresh ones, or the collateral set (answers that repeat by right)')
     ap.add_argument('--sampled', action='store_true', help="test: sample at the model card's settings instead of greedy")
     ap.add_argument('--batch', type=int, default=None, help='test: prompts generated together (default all)')
     ap.add_argument('--threads', type=int, default=8, help='build: CPU threads')

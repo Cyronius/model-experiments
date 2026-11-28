@@ -186,7 +186,7 @@
   <article class="experiment" id="loop-breaker">
     <div>
     <h3>Loop-breaker neurons</h3>
-    <p>A Qwen3.5-9B carved into a mixture of experts loops when it thinks under greedy decoding. Four neurons written by hand beside its last MLP detect that the text is repeating itself at a line end, and write the end-of-thinking token, or the end-of-answer token once the thinking is closed. Answers the model already finished stay token-for-token the same. Greedy decoding only, and the carved model itself is still in progress.</p>
+    <p>A Qwen3.5-9B carved into a mixture of experts loops when it thinks under greedy decoding. Four neurons written by hand beside its last MLP detect that the text is repeating itself at a line end, and write the end-of-thinking token, or the end-of-answer token once the thinking is closed. On GSM8K, answers the model already finished stay token-for-token the same; on lists and code that repeat by right they cut answers short, so they suit reasoning prompts only. Greedy decoding only, and the carved model itself is still in progress.</p>
     <ul class="stats">
       <li><b>36 → 1</b> loops in 96 blind GSM8K prompts</li>
       <li><b>46 → 56</b> right answers</li>
