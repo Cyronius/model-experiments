@@ -1,0 +1,306 @@
+{
+ "kl": {
+  "kl": 0.5194535034149885,
+  "by_domain": {
+   "argument": 0.6380832433700562,
+   "biomed": 0.6958096086978912,
+   "chat": 0.7319597691297531,
+   "code": 0.541720786690712,
+   "code_cpp": 0.34311535954475403,
+   "math": 0.2567067377269268,
+   "math_word": 0.21418193876743316,
+   "reasoning": 0.5418585985898972,
+   "science": 0.5299431562423706,
+   "wiki": 0.701155835390091
+  }
+ },
+ "kl_last_piece_run": 0.5194535034149885,
+ "pieces": [
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L0-3/block.pt",
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L4-7/block.pt",
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L8-11/block.pt",
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L12-15/block.pt",
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L16-19/block.pt",
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L20-23/block.pt",
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L24-27/block.pt",
+  "results/moe-carve-v2-20261029/heal_pieces/whole-pieces4-375steps-L28-31/block.pt"
+ ],
+ "sets": {
+  "mmlu": {
+   "accuracy": {
+    "whole-pieces4-375steps": 0.3894273127753304,
+    "dense_full": 0.6713656387665198,
+    "qwen3.5-2b": 0.533920704845815,
+    "healed": 0.42555066079295156
+   },
+   "vs_dense_full": {
+    "base": 0.6713656387665198,
+    "arm": 0.3894273127753304,
+    "difference": -0.2819383259911894,
+    "difference_ci95": [
+     -0.3213036090776441,
+     -0.2423171458076294
+    ],
+    "share": 0.330893883951908,
+    "share_ci95": [
+     0.27508518472291565,
+     0.38823855303894406
+    ],
+    "base_only": 397,
+    "arm_only": 77,
+    "mcnemar_p": 5.505522860719407e-53,
+    "items": 1135
+   },
+   "vs_qwen3.5-2b": {
+    "base": 0.533920704845815,
+    "arm": 0.3894273127753304,
+    "difference": -0.14449339207048462,
+    "difference_ci95": [
+     -0.18061674008810572,
+     -0.10934744268077601
+    ],
+    "share": 0.49107835531419697,
+    "share_ci95": [
+     0.40988183882551754,
+     0.5787962173474924
+    ],
+    "base_only": 304,
+    "arm_only": 140,
+    "mcnemar_p": 5.0553992127787186e-15,
+    "items": 1135
+   },
+   "vs_healed": {
+    "base": 0.42555066079295156,
+    "arm": 0.3894273127753304,
+    "difference": -0.03612334801762118,
+    "difference_ci95": [
+     -0.0722466960352423,
+     0.002640845070422535
+    ],
+    "share": 0.7942283563362608,
+    "share_ci95": [
+     0.6338019795347591,
+     1.0170983213429254
+    ],
+    "base_only": 281,
+    "arm_only": 240,
+    "mcnemar_p": 0.07959977766158022,
+    "items": 1135
+   }
+  },
+  "arc-challenge": {
+   "accuracy": {
+    "whole-pieces4-375steps": 0.30833333333333335,
+    "dense_full": 0.5433333333333333,
+    "qwen3.5-2b": 0.395,
+    "healed": 0.32666666666666666
+   },
+   "vs_dense_full": {
+    "base": 0.5433333333333333,
+    "arm": 0.30833333333333335,
+    "difference": -0.235,
+    "difference_ci95": [
+     -0.275,
+     -0.19666666666666666
+    ],
+    "share": 0.19818026727324423,
+    "share_ci95": [
+     0.07514347258039282,
+     0.3109105824446268
+    ],
+    "base_only": 159,
+    "arm_only": 18,
+    "mcnemar_p": 2.1821293458680907e-29,
+    "items": 600
+   },
+   "vs_qwen3.5-2b": {
+    "base": 0.395,
+    "arm": 0.30833333333333335,
+    "difference": -0.08666666666666667,
+    "difference_ci95": [
+     -0.125,
+     -0.04833333333333333
+    ],
+    "share": 0.4012665515256188,
+    "share_ci95": [
+     0.16074302850151134,
+     0.6274432390018317
+    ],
+    "base_only": 95,
+    "arm_only": 43,
+    "mcnemar_p": 1.1299603475746207e-05,
+    "items": 600
+   },
+   "vs_healed": {
+    "base": 0.32666666666666666,
+    "arm": 0.30833333333333335,
+    "difference": -0.018333333333333313,
+    "difference_ci95": [
+     -0.055,
+     0.018333333333333333
+    ],
+    "share": 0.7600872410032717,
+    "share_ci95": [
+     0.3317872546001684,
+     1.3469292879193024
+    ],
+    "base_only": 68,
+    "arm_only": 57,
+    "mcnemar_p": 0.3711606948508096,
+    "items": 600
+   }
+  },
+  "arc-easy": {
+   "accuracy": {
+    "whole-pieces4-375steps": 0.5475,
+    "dense_full": 0.7625,
+    "qwen3.5-2b": 0.605,
+    "healed": 0.5425
+   },
+   "vs_dense_full": {
+    "base": 0.7625,
+    "arm": 0.5475,
+    "difference": -0.21499999999999997,
+    "difference_ci95": [
+     -0.265,
+     -0.165
+    ],
+    "share": 0.57997557997558,
+    "share_ci95": [
+     0.4943669457161809,
+     0.6680977454002323
+    ],
+    "base_only": 103,
+    "arm_only": 17,
+    "mcnemar_p": 3.407391432963753e-16,
+    "items": 400
+   },
+   "vs_qwen3.5-2b": {
+    "base": 0.605,
+    "arm": 0.5475,
+    "difference": -0.057499999999999996,
+    "difference_ci95": [
+     -0.105,
+     -0.01
+    ],
+    "share": 0.8377425044091711,
+    "share_ci95": [
+     0.719384239959329,
+     0.9670798793317616
+    ],
+    "base_only": 58,
+    "arm_only": 35,
+    "mcnemar_p": 0.02201858837392333,
+    "items": 400
+   },
+   "vs_healed": {
+    "base": 0.5425,
+    "arm": 0.5475,
+    "difference": 0.0050000000000000044,
+    "difference_ci95": [
+     -0.04,
+     0.05
+    ],
+    "share": 1.0171306209850106,
+    "share_ci95": [
+     0.8735955056179775,
+     1.1853298121556548
+    ],
+    "base_only": 41,
+    "arm_only": 43,
+    "mcnemar_p": 0.9132023622245966,
+    "items": 400
+   }
+  },
+  "hellaswag": {
+   "accuracy": {
+    "whole-pieces4-375steps": 0.49333333333333335,
+    "dense_full": 0.705,
+    "qwen3.5-2b": 0.5966666666666667,
+    "healed": 0.48
+   },
+   "vs_dense_full": {
+    "base": 0.705,
+    "arm": 0.49333333333333335,
+    "difference": -0.21166666666666661,
+    "difference_ci95": [
+     -0.24666666666666667,
+     -0.17666666666666667
+    ],
+    "share": 0.5347985347985349,
+    "share_ci95": [
+     0.46096581668215614,
+     0.6058421295416927
+    ],
+    "base_only": 134,
+    "arm_only": 7,
+    "mcnemar_p": 1.4293474894005e-31,
+    "items": 600
+   },
+   "vs_qwen3.5-2b": {
+    "base": 0.5966666666666667,
+    "arm": 0.49333333333333335,
+    "difference": -0.10333333333333333,
+    "difference_ci95": [
+     -0.13666666666666666,
+     -0.07166666666666667
+    ],
+    "share": 0.701923076923077,
+    "share_ci95": [
+     0.6160643796992482,
+     0.7866682464454976
+    ],
+    "base_only": 83,
+    "arm_only": 21,
+    "mcnemar_p": 6.676043770502301e-10,
+    "items": 600
+   },
+   "vs_healed": {
+    "base": 0.48,
+    "arm": 0.49333333333333335,
+    "difference": 0.013333333333333364,
+    "difference_ci95": [
+     -0.018333333333333333,
+     0.04666666666666667
+    ],
+    "share": 1.0579710144927537,
+    "share_ci95": [
+     0.9236641221374046,
+     1.2232309434968016
+    ],
+    "base_only": 45,
+    "arm_only": 53,
+    "mcnemar_p": 0.479692499567487,
+    "items": 600
+   }
+  }
+ },
+ "overall": {
+  "vs_dense_full": {
+   "share": 0.41096206649981676,
+   "share_ci95": [
+    0.3653180081169422,
+    0.4535441512438953
+   ],
+   "difference": -0.235901248164464
+  },
+  "vs_qwen3.5-2b": {
+   "share": 0.6080026220430159,
+   "share_ci95": [
+    0.5339018529773332,
+    0.6812320614579728
+   ],
+   "difference": -0.09799834801762115
+  },
+  "vs_healed": {
+   "share": 0.9073543082043243,
+   "share_ci95": [
+    0.7804238730514702,
+    1.0749194050343016
+   ],
+   "difference": -0.009030837004405282
+  }
+ },
+ "seconds": 815.7597012519836,
+ "note": "healed: the LoRA-healed 25% carve of section 19, scored over the 64K vocabulary"
+}

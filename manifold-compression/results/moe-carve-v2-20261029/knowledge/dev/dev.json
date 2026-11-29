@@ -1,0 +1,54 @@
+{
+ "counts": {
+  "mmlu": 1803,
+  "arc-challenge": 299,
+  "arc-easy": 300,
+  "hellaswag": 400
+ },
+ "identical_to_a_test_row_dropped": {
+  "mmlu": 4,
+  "arc-challenge": 0,
+  "arc-easy": 0,
+  "hellaswag": 0
+ },
+ "sharing_a_window_with_training_data_dropped": {
+  "mmlu": 9,
+  "arc-challenge": 0,
+  "arc-easy": 0,
+  "hellaswag": 0
+ },
+ "caps": {
+  "arc-easy": 300,
+  "hellaswag": 400
+ },
+ "seed": 26112901,
+ "hellaswag_test_items_left_out": 597,
+ "fetch": {
+  "mmlu": {
+   "repo": "cais/mmlu",
+   "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+   "files": {
+    "all/validation-00000-of-00001.parquet": "66cdf0b090ccb657d18d13cd81e31fdc55c3467da9642ffb178653268a97c8ef",
+    "all/dev-00000-of-00001.parquet": "2b19bde1ed8ca6b482fb283abc90e8e0d9d228947029c0b91795d64b28b3bc3f"
+   }
+  },
+  "arc": {
+   "repo": "allenai/ai2_arc",
+   "revision": "210d026faf9955653af8916fad021475a3f00453",
+   "files": {
+    "ARC-Challenge/train-00000-of-00001.parquet": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+    "ARC-Challenge/validation-00000-of-00001.parquet": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+    "ARC-Easy/train-00000-of-00001.parquet": "b315db8a4be597dc7daa50a4e70d48dd7c990c32085629e6ccd8c926beaa80b5",
+    "ARC-Easy/validation-00000-of-00001.parquet": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+   }
+  },
+  "hellaswag": {
+   "repo": "Rowan/hellaswag",
+   "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+   "files": {
+    "data/train-00000-of-00001.parquet": "cacb12587faa63d7f723a72d61d12bfa94b140446f5a6a0a2e1c6906ab88bf02",
+    "data/validation-00000-of-00001.parquet": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+   }
+  }
+ }
+}
