@@ -1,0 +1,140 @@
+{
+ "kl": {
+  "kl": 0.5745951427519321,
+  "by_domain": {
+   "argument": 0.6008916765451431,
+   "biomed": 0.6462249100208283,
+   "chat": 1.2083467423915863,
+   "code": 0.530289751291275,
+   "code_cpp": 0.3909393012523651,
+   "math": 0.33920287638902663,
+   "math_word": 0.2966592848300934,
+   "reasoning": 0.5390467315912246,
+   "science": 0.5429903984069824,
+   "wiki": 0.6513597548007966
+  }
+ },
+ "kl_last_check": 0.5745951427519321,
+ "pieces": [
+  "results/moe-carve-v2-20261029/knowledge/runs/own-text/whole.pt"
+ ],
+ "generations": {
+  "own-text": {
+   "prompts": 96,
+   "correct": 60,
+   "finished": 70,
+   "mean_length": 1088.5520833333333,
+   "loops": 20,
+   "looping": [
+    "gsm8k-test-21",
+    "gsm8k-test-27",
+    "gsm8k-test-29",
+    "gsm8k-test-37",
+    "gsm8k-test-39",
+    "gsm8k-test-41",
+    "gsm8k-test-43",
+    "gsm8k-test-44",
+    "gsm8k-test-46",
+    "gsm8k-test-47",
+    "gsm8k-test-70",
+    "gsm8k-test-85",
+    "gsm8k-test-86",
+    "gsm8k-test-87",
+    "gsm8k-test-93",
+    "gsm8k-test-97",
+    "gsm8k-test-98",
+    "gsm8k-test-99",
+    "gsm8k-test-109",
+    "gsm8k-test-111"
+   ],
+   "finished_median_length": 674.0
+  },
+  "dense (section 18, cut at 2,048)": {
+   "prompts": 96,
+   "correct": 47,
+   "finished": 46,
+   "mean_length": 1575.25,
+   "loops": 1,
+   "looping": [
+    "gsm8k-test-93"
+   ],
+   "finished_median_length": 1038.0
+  },
+  "LoRA-healed 25% (section 17)": {
+   "prompts": 96,
+   "correct": 42,
+   "finished": 59,
+   "mean_length": 942.1354166666666,
+   "loops": 36,
+   "looping": [
+    "gsm8k-test-16",
+    "gsm8k-test-17",
+    "gsm8k-test-19",
+    "gsm8k-test-24",
+    "gsm8k-test-27",
+    "gsm8k-test-28",
+    "gsm8k-test-34",
+    "gsm8k-test-35",
+    "gsm8k-test-36",
+    "gsm8k-test-41",
+    "gsm8k-test-43",
+    "gsm8k-test-44",
+    "gsm8k-test-47",
+    "gsm8k-test-52",
+    "gsm8k-test-58",
+    "gsm8k-test-59",
+    "gsm8k-test-61",
+    "gsm8k-test-62",
+    "gsm8k-test-63",
+    "gsm8k-test-64",
+    "gsm8k-test-67",
+    "gsm8k-test-69",
+    "gsm8k-test-73",
+    "gsm8k-test-81",
+    "gsm8k-test-82",
+    "gsm8k-test-87",
+    "gsm8k-test-88",
+    "gsm8k-test-89",
+    "gsm8k-test-91",
+    "gsm8k-test-97",
+    "gsm8k-test-98",
+    "gsm8k-test-101",
+    "gsm8k-test-104",
+    "gsm8k-test-105",
+    "gsm8k-test-106",
+    "gsm8k-test-109"
+   ],
+   "finished_median_length": 214.0
+  },
+  "distilled 25% (section 17)": {
+   "prompts": 96,
+   "correct": 54,
+   "finished": 65,
+   "mean_length": 1290.6666666666667,
+   "loops": 17,
+   "looping": [
+    "gsm8k-test-16",
+    "gsm8k-test-20",
+    "gsm8k-test-21",
+    "gsm8k-test-26",
+    "gsm8k-test-29",
+    "gsm8k-test-37",
+    "gsm8k-test-44",
+    "gsm8k-test-46",
+    "gsm8k-test-57",
+    "gsm8k-test-63",
+    "gsm8k-test-64",
+    "gsm8k-test-81",
+    "gsm8k-test-88",
+    "gsm8k-test-92",
+    "gsm8k-test-94",
+    "gsm8k-test-101",
+    "gsm8k-test-111"
+   ],
+   "finished_median_length": 898.0
+  }
+ },
+ "seconds": 1525.677695274353,
+ "max_new_tokens": 2048,
+ "decoding": "greedy"
+}

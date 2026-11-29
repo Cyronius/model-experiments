@@ -1,0 +1,167 @@
+{
+ "dev_rows": 420,
+ "refs": {
+  "dense_full": {
+   "mmlu-stem": 0.6333333333333333,
+   "mmlu-humanities": 0.55,
+   "mmlu-social": 0.7166666666666667,
+   "mmlu-other": 0.65,
+   "arc-challenge": 0.48333333333333334,
+   "arc-easy": 0.6666666666666666,
+   "hellaswag": 0.6166666666666667
+  },
+  "qwen3.5-2b": {
+   "mmlu-stem": 0.38333333333333336,
+   "mmlu-humanities": 0.4,
+   "mmlu-social": 0.6833333333333333,
+   "mmlu-other": 0.5333333333333333,
+   "arc-challenge": 0.36666666666666664,
+   "arc-easy": 0.5166666666666667,
+   "hellaswag": 0.5666666666666667
+  },
+  "whole-pieces4-375steps": {
+   "mmlu-stem": 0.31666666666666665,
+   "mmlu-humanities": 0.4,
+   "mmlu-social": 0.3,
+   "mmlu-other": 0.3,
+   "arc-challenge": 0.21666666666666667,
+   "arc-easy": 0.4666666666666667,
+   "hellaswag": 0.4666666666666667
+  }
+ },
+ "configs": {
+  "cheapest 4": {
+   "layers": [
+    8,
+    9,
+    10,
+    29
+   ],
+   "saved_parameters": 269615872,
+   "kl": 0.636121388375759,
+   "rise": 0.11699528723955144,
+   "dev": {
+    "mmlu-stem": 0.31666666666666665,
+    "mmlu-humanities": 0.35,
+    "mmlu-social": 0.2833333333333333,
+    "mmlu-other": 0.4166666666666667,
+    "arc-challenge": 0.26666666666666666,
+    "arc-easy": 0.43333333333333335,
+    "hellaswag": 0.43333333333333335
+   },
+   "dev_mean": 0.35714285714285715
+  },
+  "cheapest 8": {
+   "layers": [
+    4,
+    8,
+    9,
+    10,
+    12,
+    13,
+    26,
+    29
+   ],
+   "saved_parameters": 539231744,
+   "kl": 0.8092630329728128,
+   "rise": 0.29013693183660516,
+   "dev": {
+    "mmlu-stem": 0.25,
+    "mmlu-humanities": 0.26666666666666666,
+    "mmlu-social": 0.18333333333333332,
+    "mmlu-other": 0.31666666666666665,
+    "arc-challenge": 0.2,
+    "arc-easy": 0.3,
+    "hellaswag": 0.36666666666666664
+   },
+   "dev_mean": 0.26904761904761904
+  },
+  "cheapest 12": {
+   "layers": [
+    4,
+    5,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    25,
+    26,
+    28,
+    29
+   ],
+   "saved_parameters": 808847616,
+   "kl": 1.0856295591592786,
+   "rise": 0.566503458023071,
+   "dev": {
+    "mmlu-stem": 0.18333333333333332,
+    "mmlu-humanities": 0.25,
+    "mmlu-social": 0.2,
+    "mmlu-other": 0.16666666666666666,
+    "arc-challenge": 0.23333333333333334,
+    "arc-easy": 0.3333333333333333,
+    "hellaswag": 0.31666666666666665
+   },
+   "dev_mean": 0.24047619047619045
+  },
+  "cheapest 16": {
+   "layers": [
+    4,
+    5,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    21,
+    22,
+    25,
+    26,
+    28,
+    29
+   ],
+   "saved_parameters": 1078463488,
+   "kl": 1.4701199448108675,
+   "rise": 0.9509938436746599,
+   "dev": {
+    "mmlu-stem": 0.16666666666666666,
+    "mmlu-humanities": 0.2833333333333333,
+    "mmlu-social": 0.21666666666666667,
+    "mmlu-other": 0.3,
+    "arc-challenge": 0.23333333333333334,
+    "arc-easy": 0.26666666666666666,
+    "hellaswag": 0.2833333333333333
+   },
+   "dev_mean": 0.25
+  },
+  "one a group (2 to 1)": {
+   "layers": [
+    2,
+    4,
+    10,
+    12,
+    17,
+    22,
+    26,
+    29
+   ],
+   "saved_parameters": 539231744,
+   "kl": 0.8050951239466668,
+   "rise": 0.2859690228104592,
+   "dev": {
+    "mmlu-stem": 0.2,
+    "mmlu-humanities": 0.3,
+    "mmlu-social": 0.25,
+    "mmlu-other": 0.3333333333333333,
+    "arc-challenge": 0.26666666666666666,
+    "arc-easy": 0.3,
+    "hellaswag": 0.4166666666666667
+   },
+   "dev_mean": 0.2952380952380952
+  }
+ }
+}

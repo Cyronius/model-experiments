@@ -1,6 +1,6 @@
 # Carving Qwen3.5-9B into a mixture of experts: the record so far
 
-*Covers 2026-11-17 to 2026-11-29. Written 2026-11-29 while two runs were still in progress; the status section says which.*
+*Covers 2026-11-17 to 2026-11-29. Last updated 2026-11-29 17:00.*
 
 ## Summary
 
@@ -8,7 +8,8 @@ We turn the dense Qwen3.5-9B into a mixture of experts after the fact, then repa
 
 - Repairing the carved model in four-layer pieces works and is cheap, but it stalls: more of it lowers the distance to the original model without bringing back knowledge.
 - Four hand-written neurons stop the model's greedy thinking loops with no training, but they also cut short answers that repeat lines by right.
-- The first run that trains the whole carved model on plain text, instead of imitating the original, raised held-out benchmark scores by 18 points in half a million tokens and reached Qwen3.5-2B's level. That is the first result that moves the number we care about. It is not confirmed on the test questions yet, and part of it is question format.
+- The first run that trains the whole carved model on plain text, instead of imitating the original, took it from 41% to 80% of the 9B's benchmark accuracy above chance in one million tokens, confirmed on the test questions. On MMLU it is 3.4 points behind Qwen3.5-2B; averaged over the four benchmarks it is ahead, though part of that is question format. All of the gain came in the first half-million tokens.
+- Two scans of the architecture found little slack: dropping DeltaNet blocks compounds quickly, and moving experts from early layers to late ones hurts. Merging experts into pairs is nearly free; routing barely matters in layers 8–15.
 - By active size we are not there: the carve runs 3.3B parameters per token, the 2B has 1.4B.
 
 ## The setup
@@ -88,13 +89,73 @@ The first test was designed to compare two losses on the same mix, 1M tokens eac
 | HellaSwag | 47.3 | 65.3 | 61.3 | 68.7 |
 | Mean of the seven categories | 37.1 | 54.9 | 50.8 | 63.9 |
 
+At 1M tokens the dev mean was 53.9: the second half-million tokens added nothing. The finished model on the 2,735 test questions every earlier model was scored on, and on GSM8K (96 questions, greedy, 2,048-token cap):
+
+| | Pieces only (375 steps) | Own-text, 1M tokens | 2B | 9B |
+|---|---:|---:|---:|---:|
+| MMLU | 38.9 | 50.0 | 53.4 | 67.1 |
+| ARC-Challenge | 30.8 | 50.7 | 39.5 | 54.3 |
+| ARC-Easy | 54.7 | 75.2 | 60.5 | 76.2 |
+| HellaSwag | 49.3 | 59.5 | 59.7 | 70.5 |
+| Share of the 9B's accuracy above chance | 0.41 | 0.80 | 0.68 | 1 |
+| GSM8K right and finished, of 96 | 55 | 57 | | 47 |
+| GSM8K loops | 21 | 20 | | 0 |
+| Distance to the 9B (KL) | 0.519 | 0.575 | | 0 |
+
+Against the 2B: MMLU −3.4 points (95% interval −7.7 to +0.6), HellaSwag level, ARC +11 and +15. ARC's training questions were in the mix in the benchmark's own layout, so the ARC lead is inflated; MMLU has no training split and is the clean measure. Reasoning survived: GSM8K did not change (16 answers gained, 14 lost), although the model moved away from the 9B on chat text (KL 0.73 to 1.21). The loops are still there.
+
+### 5. Is there slack in the architecture? (2026-11-29)
+
+Two evaluation-only scans, nothing retrained, so each number is a floor for a model repaired after the change.
+
+**Dropping token mixers** (on the 375-step model, KL 0.519). Each block's mixer skipped alone: layer 0 +3.92; the other DeltaNet blocks +0.014 to +0.089; full-attention blocks +0.020 to +0.115, about twice a DeltaNet block's cost for fewer parameters. Removed together the costs compound:
+
+| DeltaNet blocks removed | Parameters saved | KL | Dev score (chance 25) |
+|---|---:|---:|---:|
+| none | | 0.52 | 35.2 |
+| cheapest 4 | 0.27B | 0.64 | 35.7 |
+| cheapest 8 | 0.54B | 0.81 | 26.9 |
+| cheapest 12 | 0.81B | 1.09 | 24.0 |
+| one in every group of four layers | 0.54B | 0.81 | 29.5 |
+
+Not pursued: four blocks save 8% of the work, eight nearly destroy the model before repair.
+
+**Routing and experts by depth** (on the own-text model, KL 0.574). Change in KL when one group of four layers is changed alone:
+
+| Layers | Random experts | Experts merged in pairs | Least-used half deleted | 12 run instead of 24 | 36 run instead of 24 |
+|---|---:|---:|---:|---:|---:|
+| 0–3 | +0.177 | +0.009 | +0.049 | +0.038 | −0.013 |
+| 4–7 | +0.057 | +0.006 | +0.013 | +0.029 | −0.016 |
+| 8–11 | +0.006 | +0.001 | +0.006 | +0.021 | −0.015 |
+| 12–15 | +0.007 | +0.001 | +0.003 | +0.016 | −0.012 |
+| 16–19 | +0.106 | +0.004 | +0.011 | +0.024 | −0.013 |
+| 20–23 | +0.156 | +0.008 | +0.033 | +0.035 | −0.015 |
+| 24–27 | +0.105 | +0.009 | +0.024 | +0.029 | −0.015 |
+| 28–31 | +0.695 | +0.008 | +0.016 | +0.052 | −0.013 |
+
+Several depths at once, with 420 dev questions (unchanged: KL 0.574, dev 53.1):
+
+| Change | KL | Dev score |
+|---|---:|---:|
+| Random experts in layers 0–7 | 1.09 | 39.5 |
+| Least-used half of the experts deleted in layers 0–7 | 0.64 | 47.4 |
+| Experts merged in pairs in layers 0–7 | 0.59 | 51.0 |
+| 12 run in layers 0–7 | 0.65 | 45.0 |
+| 28 run in layers 8–31 | 0.54 | 52.9 |
+| Both: 12 early, 28 late (the same work per token) | 0.61 | 48.1 |
+
+- Which experts run matters most in the first and last layers and least in layers 8–15, where random experts do almost as well as the router's.
+- Merging experts into pairs (the two the router most often picks together, run as one) is nearly free at every depth.
+- An extra expert is worth about the same at every depth, and removing one costs more than adding one gains, so moving work from early layers to late ones loses. The even split of 24 per layer is close to right.
+
 ## What worked
 
 - **Four-layer pieces** beat joint training at equal time and need a fraction of the memory.
 - **Trained capacity** helps wherever it is added: 28 experts beat 24, and beat every other way of spending the same parameters.
 - **Longer piece healing fixed reasoning tasks.** GSM8K right-and-finished went from 36 to 55 of 96 (paired p = 0.0003).
 - **Hand-written neurons** end thinking loops, with an attributable cause and a clean control.
-- **Plain-text training of the whole model** moved the knowledge benchmarks further in under two hours of GPU time than all the earlier work combined.
+- **Plain-text training of the whole model** moved the knowledge benchmarks further in under two hours of GPU time than all the earlier work combined, and it held on the test set without hurting GSM8K.
+- **Cheap evaluation-only scans** settled three architecture ideas in an afternoon, before any training was spent on them.
 - **Stating predictions and criteria before each run.** It caught the neurons' side effect and several wrong guesses of ours.
 - **Smoke tests on the real model.** One caught a resume bug the unit tests could not see.
 
@@ -106,6 +167,9 @@ The first test was designed to compare two losses on the same mix, 1M tokens eac
 - **Removing a "loop direction" from the weights** (two earlier attempts): no better than a random direction.
 - **The loop-breaker neurons outside reasoning prompts**: they cut repetitive answers short.
 - **The neurons under sampling**: nothing to fix there, and they do not help answers that wander.
+- **Dropping DeltaNet blocks** to shrink the active size: the costs compound, and the safe amount is too small to matter.
+- **Shifting experts from early layers to late ones**: taking from the early layers costs more than the later layers gain.
+- **A second half-million tokens of the same plain-text training**: no further gain.
 
 ## What we got wrong along the way
 
@@ -117,25 +181,25 @@ The first test was designed to compare two losses on the same mix, 1M tokens eac
 
 ## Open questions
 
-1. **Is the knowledge-stage gain real?** It must be confirmed on the test questions. ARC and HellaSwag training text is in the mix in the benchmarks' own layout (ARC-Easy rose above the 9B, the mark of that), and MMLU's layout is similar, so some of the gain is format the 2B and 9B never practised. A control arm without that text would separate the two.
-2. **Did plain-text training hurt chat?** Distance to the 9B on chat text rose from 0.73 to 1.15. Generations need checking.
+1. **How much of the knowledge-stage gain is format?** It is confirmed on the test questions, but ARC and HellaSwag training text was in the mix in the benchmarks' own layout, and MMLU's layout is similar, so some of the gain is practice the 2B and 9B never had. A control arm without that text would separate the two. The gain also arrived early and then stopped, which looks more like a fast repair than steady learning; checks at 50K, 100K and 200K tokens would show how fast.
+2. **What does more training buy?** The second half-million tokens added nothing, so a long run of the same recipe may not keep climbing. The loops (20 of 96) are untouched; the training data's thinking turns are a small share of the mix.
 3. **Own text or the teacher?** Not measured. The teacher arm was dropped on 2026-11-29: every earlier run that imitated the 9B had lowered KL without lifting the benchmarks, so the GPU time goes to the own-text path.
-4. **Can the active size come down?** DeltaNet blocks hold 1.62B. If some can be dropped cheaply, the savings would fund more MLP experts at the same size. A scan is measuring each block's cost. Full attention (0.47B, the only exact lookup into the context) is left alone.
+4. **Can the active size come down?** Not by dropping mixers (section 5). Finer experts remain the untested lever: an earlier sweep found much lower KL for smaller experts before repair (1.17 at 128 neurons, 0.79 at 22), and in the one earlier comparison about 40% of a pre-repair difference survived repair. It would mean carving and healing again.
 5. **What is the same-size bar?** Qwen3.5-4B is unscored.
 6. **Trainer risks:** weights are stored at low precision with random rounding, which may add noise over a long run (unverified); the trainer holds 47–52 GiB of GPU memory, and the desktop crashed twice while it ran.
 
 ## Planned next
 
-1. Confirm the first result on the test set and GSM8K. Read the mixer scan and decide whether to trade DeltaNet blocks for MLP experts before the long run.
+1. Find out what the plain-text gain is made of and how fast it arrives, before a long run.
 2. A longer knowledge run with the winning loss, the mix re-weighted as the gaps change, stopping when they stop shrinking. About a third of it goes to the owner's own interests (private notes, web, Rust, SQL, C++ kernels, command-line and tool documentation), each with held-out text to track it.
 3. Last, an output-style stage: clipped technical English in the manner of ASD-STE100, with markdown and without word bans.
 4. Refit the loop-breaker neurons on the final weights, with a guard so they act only inside thinking.
 
-## Status when written (2026-11-29 12:45)
+## Status (2026-11-29 17:00)
 
-- Own-text arm: step 464 of 488, stepping aside for other sessions.
-- Mixer scan: queued.
-- Teacher arm: dropped before it started.
+- Own-text arm: finished and checked on the test set and GSM8K.
+- Mixer scan and routing scan: finished.
+- Teacher arm: dropped before it started. Nothing is running.
 
 ## Files
 
@@ -145,7 +209,8 @@ In this repository:
 - The carve's earlier history (sections 1–20, including the experts-per-token sweep): `results/moe-carve-v2-20261029/README.md`.
 - Checks of the two piece-healed models: `results/moe-carve-v2-20261029/heal_pieces/checks/` and `checks-375steps/`.
 - Dev questions' counts and the reference scores of the 9B, the 2B and the starting model: `results/moe-carve-v2-20261029/knowledge/dev/`.
-- The mixer scan: `mixer_scan.py`, `test_mixer_scan.py`.
+- The scans: `mixer_scan.py`, `routing_scan.py` and their tests; results in `results/moe-carve-v2-20261029/knowledge/mixer_scan/` and `routing_scan/`.
+- The own-text model's run record and checks: `results/moe-carve-v2-20261029/knowledge/runs/own-text/run.json`, `knowledge/checks-own-text/`.
 - The loop breaker: `loop-breaker.md`, `loop_breaker.py`, `loop_breaker2.py`, with their rules, prompts and answers.
 
 Not in the repository yet: the carve and healing pipeline (`moe_carve.py`, `slim_*.py`, `heal_block.py`, `heal_block_check.py`) and the knowledge-stage scripts (`knowledge_data.py`, `heal_knowledge.py`, which name private data sources). The scripts that are here document the method but do not run from a fresh clone.

@@ -253,7 +253,7 @@
     </div>
     <div class="item">
       <h3><a href="https://github.com/Cyronius/model-experiments/blob/main/manifold-compression/carve-record.md">MoE carve of Qwen3.5-9B</a></h3>
-      <p>Split a dense 9B model's MLPs into 96 experts and run 24 per token, then repair it. Healing in pieces fixed reasoning but not knowledge; training the whole model on plain text raised held-out benchmark scores 18 points in half a million tokens, to Qwen3.5-2B's level. Not yet confirmed on the test set, and the carve still runs more parameters per token than the 2B. <a href="https://github.com/Cyronius/model-experiments/blob/main/manifold-compression/carve-record.md">The record so far</a>.</p>
+      <p>Split a dense 9B model's MLPs into 96 experts and run 24 per token, then repair it. Healing in pieces fixed reasoning but not knowledge; training the whole model on plain text for a million tokens took it from 41% to 80% of the 9B's benchmark accuracy above chance, level with Qwen3.5-2B on MMLU within noise. Part of the gain is question format, and the carve still runs more parameters per token than the 2B. <a href="https://github.com/Cyronius/model-experiments/blob/main/manifold-compression/carve-record.md">The record so far</a>.</p>
     </div>
     <div class="item">
       <h3><a href="https://github.com/Cyronius/model-experiments/tree/main/asd-ste100">ASD-STE100 rewriter</a></h3>

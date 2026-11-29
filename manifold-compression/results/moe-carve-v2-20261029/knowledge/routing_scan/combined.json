@@ -1,0 +1,146 @@
+{
+ "dev_rows": 420,
+ "refs": {
+  "dense_full": {
+   "mmlu-stem": 0.6333333333333333,
+   "mmlu-humanities": 0.55,
+   "mmlu-social": 0.7166666666666667,
+   "mmlu-other": 0.65,
+   "arc-challenge": 0.48333333333333334,
+   "arc-easy": 0.6666666666666666,
+   "hellaswag": 0.6166666666666667
+  },
+  "qwen3.5-2b": {
+   "mmlu-stem": 0.38333333333333336,
+   "mmlu-humanities": 0.4,
+   "mmlu-social": 0.6833333333333333,
+   "mmlu-other": 0.5333333333333333,
+   "arc-challenge": 0.36666666666666664,
+   "arc-easy": 0.5166666666666667,
+   "hellaswag": 0.5666666666666667
+  },
+  "whole-pieces4-375steps": {
+   "mmlu-stem": 0.31666666666666665,
+   "mmlu-humanities": 0.4,
+   "mmlu-social": 0.3,
+   "mmlu-other": 0.3,
+   "arc-challenge": 0.21666666666666667,
+   "arc-easy": 0.4666666666666667,
+   "hellaswag": 0.4666666666666667
+  }
+ },
+ "configs": {
+  "unchanged": {
+   "kl": 0.5738966906070709,
+   "change": 0.0,
+   "dev": {
+    "mmlu-stem": 0.4666666666666667,
+    "mmlu-humanities": 0.5,
+    "mmlu-social": 0.5166666666666667,
+    "mmlu-other": 0.5666666666666667,
+    "arc-challenge": 0.36666666666666664,
+    "arc-easy": 0.7,
+    "hellaswag": 0.6
+   },
+   "dev_mean": 0.530952380952381
+  },
+  "random routing in layers 0-7": {
+   "kl": 1.0906430667638778,
+   "change": 0.5167463761568069,
+   "dev": {
+    "mmlu-stem": 0.3,
+    "mmlu-humanities": 0.4,
+    "mmlu-social": 0.3333333333333333,
+    "mmlu-other": 0.38333333333333336,
+    "arc-challenge": 0.2833333333333333,
+    "arc-easy": 0.6166666666666667,
+    "hellaswag": 0.45
+   },
+   "dev_mean": 0.3952380952380952
+  },
+  "half the experts deleted in layers 0-7": {
+   "kl": 0.6438946375250816,
+   "change": 0.06999794691801065,
+   "dev": {
+    "mmlu-stem": 0.38333333333333336,
+    "mmlu-humanities": 0.4166666666666667,
+    "mmlu-social": 0.4666666666666667,
+    "mmlu-other": 0.43333333333333335,
+    "arc-challenge": 0.4,
+    "arc-easy": 0.7333333333333333,
+    "hellaswag": 0.48333333333333334
+   },
+   "dev_mean": 0.47380952380952385
+  },
+  "experts merged in pairs in layers 0-7": {
+   "kl": 0.5898466624319554,
+   "change": 0.015949971824884446,
+   "dev": {
+    "mmlu-stem": 0.48333333333333334,
+    "mmlu-humanities": 0.4,
+    "mmlu-social": 0.5666666666666667,
+    "mmlu-other": 0.45,
+    "arc-challenge": 0.38333333333333336,
+    "arc-easy": 0.6833333333333333,
+    "hellaswag": 0.6
+   },
+   "dev_mean": 0.5095238095238096
+  },
+  "12 run in layers 0-7, 28 in layers 8-31": {
+   "kl": 0.6140654519200325,
+   "change": 0.04016876131296154,
+   "dev": {
+    "mmlu-stem": 0.35,
+    "mmlu-humanities": 0.5,
+    "mmlu-social": 0.35,
+    "mmlu-other": 0.5,
+    "arc-challenge": 0.4166666666666667,
+    "arc-easy": 0.7,
+    "hellaswag": 0.55
+   },
+   "dev_mean": 0.4809523809523809
+  },
+  "merged pairs in layers 0-7 with 6 pairs run, 28 run in layers 8-31": {
+   "kl": 0.6735548713803291,
+   "change": 0.09965818077325816,
+   "dev": {
+    "mmlu-stem": 0.4,
+    "mmlu-humanities": 0.43333333333333335,
+    "mmlu-social": 0.3333333333333333,
+    "mmlu-other": 0.4166666666666667,
+    "arc-challenge": 0.36666666666666664,
+    "arc-easy": 0.65,
+    "hellaswag": 0.5833333333333334
+   },
+   "dev_mean": 0.4547619047619048
+  },
+  "12 run in layers 0-7": {
+   "kl": 0.6506135024130345,
+   "change": 0.07671681180596357,
+   "dev": {
+    "mmlu-stem": 0.31666666666666665,
+    "mmlu-humanities": 0.45,
+    "mmlu-social": 0.45,
+    "mmlu-other": 0.45,
+    "arc-challenge": 0.3333333333333333,
+    "arc-easy": 0.65,
+    "hellaswag": 0.5
+   },
+   "dev_mean": 0.45
+  },
+  "28 run in layers 8-31": {
+   "kl": 0.5398319800198077,
+   "change": -0.034064710587263236,
+   "dev": {
+    "mmlu-stem": 0.48333333333333334,
+    "mmlu-humanities": 0.5166666666666667,
+    "mmlu-social": 0.4666666666666667,
+    "mmlu-other": 0.5833333333333334,
+    "arc-challenge": 0.4,
+    "arc-easy": 0.6666666666666666,
+    "hellaswag": 0.5833333333333334
+   },
+   "dev_mean": 0.5285714285714286
+  }
+ }
+}
