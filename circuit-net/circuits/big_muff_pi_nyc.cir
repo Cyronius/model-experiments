@@ -1,0 +1,82 @@
+Big Muff Pi, NYC reissue, first version (2000, 3003 board)
+* Part numbers follow the General Guitar Gadgets NYC schematic and parts list (ggg_bmp_nyc_sc.pdf, 2022-02-11).
+* Every value agrees with the unit traced on bigmuffpage.com (version 9, first version).
+* The two sources disagree on pot taper (log vs linear); linear is used, as on the traced unit.
+* Left out: bypass switch, LED, supply filter cap, input pull-down. RLOAD stands in for the amp input.
+* Knobs are the .param lines, each 0 to 1; a pot half never goes below 1 ohm.
+.param sustain=0.5
+.param tone=0.5
+.param volume=0.5
+
+VCC vcc 0 9
+VIN in 0 0
+
+* input booster
+R1 in n1 39k
+C1 n1 b1 1u
+R2 b1 0 100k
+R3 c1 b1 510k
+C2 c1 b1 470p
+R5 vcc c1 10k
+R4 e1 0 100
+Q1 c1 b1 e1 Q2N5088
+C3 c1 s1 1u
+R6A s1 sw {max(100k*(1-sustain), 1)}
+R6B sw s2 {max(100k*sustain, 1)}
+R7 s2 0 1.8k
+
+* clipping stage 1
+C4 sw n2 1u
+R8 n2 b2 10k
+R9 b2 0 100k
+R10 c2 b2 470k
+C5 c2 b2 470p
+R11 vcc c2 10k
+R12 e2 0 390
+Q2 c2 b2 e2 Q2N5088
+C6 c2 x2 1u
+D1 b2 x2 D1N6263
+D2 x2 b2 D1N6263
+
+* clipping stage 2
+C7 c2 n3 1u
+R13 n3 b3 10k
+R14 b3 0 100k
+R15 c3 b3 470k
+C8 c3 b3 470p
+R17 vcc c3 10k
+R16 e3 0 390
+Q3 c3 b3 e3 Q2N5088
+C9 c3 x3 1u
+D3 b3 x3 D1N6263
+D4 x3 b3 D1N6263
+
+* tone control: tone=0 is the low-pass side, tone=1 the high-pass side
+C10 c3 hp 3.9n
+R18 hp 0 22k
+R19 c3 lp 22k
+C11 lp 0 10n
+R20A lp tw {max(100k*tone, 1)}
+R20B tw hp {max(100k*(1-tone), 1)}
+
+* output booster
+C12 tw b4 1u
+R22 vcc b4 470k
+R21 b4 0 100k
+R24 vcc c4 10k
+R23 e4 0 2k
+Q4 c4 b4 e4 Q2N5088
+C13 c4 v1 1u
+R25A v1 out {max(100k*(1-volume), 1)}
+R25B out 0 {max(100k*volume, 1)}
+RLOAD out 0 1meg
+
+* onsemi 2N5088 datasheet (mmbt5089-d.pdf), "Spice Model"
+.model Q2N5088 NPN(Is=5.911f Xti=3 Eg=1.11 Vaf=62.37 Bf=1.122K Ne=1.394 Ise=5.911f Ikf=14.92m Xtb=1.5 Br=1.271 Nc=2
++ Isc=0 Ikr=0 Rc=1.61 Cjc=4.017p Mjc=.3174 Vjc=.75 Fc=.5 Cje=4.973p Mje=.4146 Vje=.75 Tr=4.673n Tf=821.7p
++ Itf=.35 Vtf=4 Xtf=7 Rb=10)
+* 1N6263 as quoted on the KiCad forum (thread 22268); not checked against the ST library file
+.model D1N6263 D(Is=3.8736n N=1.0099 Rs=31.514 Ikf=18.247 Cjo=1.7738p M=.1955 Vj=.3905)
+* Nexperia 1N4148, for the later units that went back to silicon diodes
+.model D1N4148 D(Is=4.352n N=1.906 Rs=0.6458 Cjo=0.7048p Vj=0.869 M=0.03 Bv=110 Ibv=0.1m)
+.end
