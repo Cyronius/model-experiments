@@ -1,0 +1,24 @@
+.generator{margin-bottom:22px;padding:14px 16px}
+.generator-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.generator h2{padding:0;font-size:clamp(21px,2vw,30px)}
+.generate{padding:.58em .9em;color:var(--lime);border-color:#75884a;font-size:clamp(13px,1.2vw,17px);white-space:nowrap}
+.generate:hover:not(:disabled),.apply-generated:hover{background:#29331d}
+.generator-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.generator-fields label{display:grid;gap:6px;color:var(--text);min-width:0;font-size:14px}
+.generator-fields textarea{width:100%;min-height:3.7em;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--text);font:inherit;line-height:1.45}
+.generator-fields textarea::placeholder{color:var(--muted)}
+.generator-feedback{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--lime);font-size:13px}
+.generator-feedback:has(span:empty):has(button[hidden]){display:none}
+#generation-status{margin-top:8px}
+#generation-status.error{color:#ffc092}
+.apply-generated{margin-top:5px;padding:4px 7px;font-size:13px}
+@media(max-width:750px){
+ .generator{margin-bottom:14px;padding:11px}
+ .generator-fields{grid-template-columns:1fr;gap:10px}
+}
+.pronunciation-check{font-size:13px;color:var(--muted)}
+.pronunciation-check summary{display:list-item;list-style:revert;padding:9px 0 4px;cursor:pointer}
+.pronunciation-check summary::-webkit-details-marker{display:revert}
+.pronunciation-check dl{display:grid;gap:7px;margin:7px 0 0}
+.pronunciation-check dt{color:var(--text)}
+.pronunciation-check dd{margin:2px 0 0;overflow-wrap:anywhere}

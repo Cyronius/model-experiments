@@ -1,0 +1,276 @@
+{
+  "model": "out/student-small-qwen220",
+  "parameters": 563237,
+  "bytes": 2252948,
+  "data": "data/ds-qwen-phones-220.json",
+  "split": "test",
+  "source": "all",
+  "student": {
+    "examples": 52,
+    "validationRate": 1,
+    "durationMAEms": 6.54,
+    "durationExamplesTotalErrPct": 6.42,
+    "pauseF1": 0.982,
+    "pauseMAEmsWhereBoth": 30.39,
+    "pitchMAEcents": 115.85,
+    "direction": {
+      "emphatic": {
+        "meanLogDurRatio": [
+          0.014,
+          -0.057
+        ],
+        "meanPitchCents": [
+          29.9,
+          371.5
+        ],
+        "meanPauseMs": [
+          101.2,
+          82.1
+        ]
+      },
+      "neutral": {
+        "meanLogDurRatio": [
+          0.02,
+          -0.011
+        ],
+        "meanPitchCents": [
+          20.7,
+          0
+        ],
+        "meanPauseMs": [
+          105.2,
+          109.6
+        ]
+      },
+      "calm": {
+        "meanLogDurRatio": [
+          -0.006,
+          0.103
+        ],
+        "meanPitchCents": [
+          2.4,
+          -88.2
+        ],
+        "meanPauseMs": [
+          98.8,
+          137.2
+        ]
+      },
+      "deadpan": {
+        "meanLogDurRatio": [
+          0.002,
+          -0.01
+        ],
+        "meanPitchCents": [
+          8.5,
+          0
+        ],
+        "meanPauseMs": [
+          105.7,
+          119.9
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "examples": 52,
+    "validationRate": 1,
+    "durationMAEms": 5.95,
+    "durationExamplesTotalErrPct": 6.34,
+    "pauseF1": 0.012,
+    "pauseMAEmsWhereBoth": 185,
+    "pitchMAEcents": 136.05,
+    "direction": {
+      "emphatic": {
+        "meanLogDurRatio": [
+          -0.03,
+          -0.057
+        ],
+        "meanPitchCents": [
+          192.4,
+          371.5
+        ],
+        "meanPauseMs": [
+          0,
+          82.1
+        ]
+      },
+      "neutral": {
+        "meanLogDurRatio": [
+          0.028,
+          -0.011
+        ],
+        "meanPitchCents": [
+          15.2,
+          0
+        ],
+        "meanPauseMs": [
+          1.9,
+          109.6
+        ]
+      },
+      "calm": {
+        "meanLogDurRatio": [
+          0.189,
+          0.103
+        ],
+        "meanPitchCents": [
+          -167.5,
+          -88.2
+        ],
+        "meanPauseMs": [
+          5.6,
+          137.2
+        ]
+      },
+      "deadpan": {
+        "meanLogDurRatio": [
+          0.001,
+          -0.01
+        ],
+        "meanPitchCents": [
+          0,
+          0
+        ],
+        "meanPauseMs": [
+          0,
+          119.9
+        ]
+      }
+    }
+  },
+  "studentSeenParaphrases": {
+    "examples": 16,
+    "validationRate": 1,
+    "durationMAEms": 6.12,
+    "durationExamplesTotalErrPct": 6.72,
+    "pauseF1": 0.985,
+    "pauseMAEmsWhereBoth": 30.43,
+    "pitchMAEcents": 97.48,
+    "direction": {
+      "neutral": {
+        "meanLogDurRatio": [
+          0.013,
+          -0.022
+        ],
+        "meanPitchCents": [
+          4.9,
+          0
+        ],
+        "meanPauseMs": [
+          98.7,
+          113.7
+        ]
+      },
+      "calm": {
+        "meanLogDurRatio": [
+          -0.006,
+          0.024
+        ],
+        "meanPitchCents": [
+          -6.6,
+          0
+        ],
+        "meanPauseMs": [
+          101.5,
+          134
+        ]
+      },
+      "deadpan": {
+        "meanLogDurRatio": [
+          -0.018,
+          -0.037
+        ],
+        "meanPitchCents": [
+          12.1,
+          0
+        ],
+        "meanPauseMs": [
+          108.1,
+          110.5
+        ]
+      },
+      "emphatic": {
+        "meanLogDurRatio": [
+          0.01,
+          -0.058
+        ],
+        "meanPitchCents": [
+          45.9,
+          460.2
+        ],
+        "meanPauseMs": [
+          101.6,
+          71.4
+        ]
+      }
+    }
+  },
+  "studentHeldOutParaphrases": {
+    "examples": 36,
+    "validationRate": 1,
+    "durationMAEms": 6.71,
+    "durationExamplesTotalErrPct": 6.29,
+    "pauseF1": 0.98,
+    "pauseMAEmsWhereBoth": 30.37,
+    "pitchMAEcents": 123.73,
+    "direction": {
+      "emphatic": {
+        "meanLogDurRatio": [
+          0.015,
+          -0.056
+        ],
+        "meanPitchCents": [
+          24.5,
+          341.6
+        ],
+        "meanPauseMs": [
+          101.1,
+          85.5
+        ]
+      },
+      "neutral": {
+        "meanLogDurRatio": [
+          0.023,
+          -0.005
+        ],
+        "meanPitchCents": [
+          28.8,
+          0
+        ],
+        "meanPauseMs": [
+          108.4,
+          107.6
+        ]
+      },
+      "deadpan": {
+        "meanLogDurRatio": [
+          0.008,
+          -0.002
+        ],
+        "meanPitchCents": [
+          7.4,
+          0
+        ],
+        "meanPauseMs": [
+          104.9,
+          123.1
+        ]
+      },
+      "calm": {
+        "meanLogDurRatio": [
+          -0.006,
+          0.152
+        ],
+        "meanPitchCents": [
+          7.4,
+          -138
+        ],
+        "meanPauseMs": [
+          97.1,
+          139.1
+        ]
+      }
+    }
+  }
+}

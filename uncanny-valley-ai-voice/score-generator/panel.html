@@ -1,0 +1,26 @@
+<form id="generator" class="panel generator" aria-labelledby="generator-title">
+  <div class="generator-heading">
+    <h2 id="generator-title">Generate score</h2>
+    <button class="generate" type="submit">Generate score</button>
+  </div>
+  <div class="generator-fields">
+    <label for="spoken-text">Text
+      <textarea id="spoken-text" name="text" rows="2" maxlength="320" required placeholder="All systems online."></textarea>
+    </label>
+    <label for="performance-direction">Direction
+      <textarea id="performance-direction" name="direction" rows="2" maxlength="400" required placeholder="Sing a low four-note jingle, with a pause after “systems.”"></textarea>
+    </label>
+  </div>
+  <div class="generator-feedback">
+    <span id="generation-status" role="status" aria-live="polite"></span>
+    <button class="apply-generated" id="apply-generated" type="button" hidden>Use generated score</button>
+  </div>
+  <details id="pronunciation-check" class="pronunciation-check" hidden>
+    <summary>Pronunciation check</summary>
+    <p id="check-result"></p>
+    <dl>
+      <div><dt>Model score</dt><dd id="model-phones"></dd></div>
+      <div><dt>eSpeak reference</dt><dd id="reference-phones"></dd></div>
+    </dl>
+  </details>
+</form>
