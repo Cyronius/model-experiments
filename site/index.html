@@ -204,6 +204,27 @@
     </figure>
   </article>
 
+  <article class="experiment" id="ocr-cleaner-v1">
+    <div>
+    <h3>OCR cleaner v1</h3>
+    <p>A 0.65M-parameter looped transformer that fixes OCR errors in English text. Each step, a router picks one of 8 learned operations for each character, and each character stops when it is done: clean characters after about 3 steps, damaged ones after about 5. It beat a plain looped block of the same compute and standard mixture-of-experts models 4–15× its size. Trained on synthetic damage, not yet measured on real scans.</p>
+    <ul class="stats">
+      <li><b>0.65M</b> parameters, 2.6 MB</li>
+      <li><b>84%</b> of damaged characters fixed</li>
+      <li><b>~28k</b> characters/s on one CPU thread</li>
+    </ul>
+    <div class="links">
+      <a href="https://github.com/Cyronius/model-experiments/blob/main/adaptive-loop/README.md">Write-up</a>
+      <a href="https://github.com/Cyronius/model-experiments/tree/main/adaptive-loop">Code</a>
+      <a href="https://huggingface.co/Cyronius/ocr-cleaner-v1">Hugging Face</a>
+    </div>
+    </div>
+    <figure class="comparison"><figcaption>Character error rate, held-out text with synthetic OCR damage</figcaption>
+      <div class="bar-row"><span>Input</span><div class="bar-track" aria-hidden="true"><div class="bar original" style="--size:100%"></div></div><strong>4.28%</strong></div>
+      <div class="bar-row"><span>Cleaned</span><div class="bar-track" aria-hidden="true"><div class="bar" style="--size:22.9%"></div></div><strong>0.98%</strong></div>
+    </figure>
+  </article>
+
   <article class="experiment" id="sprite-diffusion">
     <h3>Sprite diffusion</h3>
     <p>A 24.2M-parameter model for 32×32 transparent pixel-art sprites. Pick a category and seed, generate in your browser, and keep the designs you like. Choose 8, 16 or 32 sampling steps.</p>

@@ -208,7 +208,7 @@ Results:
 1. **Edges still not learned.** The models still predict about zero change where a node jumps. The compressed target stopped them from getting worse at small changes (1 mV close to the baseline), and closed-loop drift fell from about 11% to 25–28%, still below holding the DC value.
 2. **Halting is now free of the prior:** 2.1–3.5 steps, correlation with depth about 0.24 (was exactly 3.0).
 3. **Not numeric precision.** Training fully in fp32 gives the same loss curve as bf16 (0.553 / 0.520 at 1k / 5k steps vs 0.553 / 0.518).
-4. Open question: whether one-sample edges are learnable from this state at all (the switching instant is a knife-edge function of the state), or the models just can't fit them. An overfit test on a few hundred edge rows would separate the two.
+4. **The models can fit edges; they don't generalise them.** Overfit test (2026-11-28): train and score on the same 256 edge rows (`cache/analog-step/edge256.npz`, largest jump per row averages 0.43 V), 3k steps. Loop: 97.7% of edge nodes within 50 mV, median error 1.4% of the jump, 6.6 steps. Oploop K=8: 97.5%, 1.9%, 5.2 steps. Both use about twice the steps of the full-data runs. So representation, precision and the loss are not what blocks them: with 80k edge rows they still don't find a rule that carries to new circuits. The switching moment is a sharp function of the state, so a 48 kHz step may simply be too coarse to learn from this data.
 
 ## OCR cleaner v1 (2026-11-24)
 
@@ -221,5 +221,9 @@ Op library K=8, d=128 (0.65M params, 2.6 MB fp32), trained 40k steps on 2M finew
 | v1, freeze (what `infer.py` runs) | 0.98% | — | — | — |
 
 - Shuffling the router's choices drops damaged-character accuracy from 84% to 47%.
-- `infer.py ocr` (sparse: halted characters cost nothing): about 28,000 characters/s on 1 CPU thread. Model copied to `~/models/ocr-cleaner-v1/model.pt`.
+- `infer.py ocr` (sparse: halted characters cost nothing): about 28,000 characters/s on 1 CPU thread. Published as [Cyronius/ocr-cleaner-v1](https://huggingface.co/Cyronius/ocr-cleaner-v1).
 - Known issues: it sometimes merges a real space ("era in" -> "erain") or leaves a stray one ("de layed"); windows do not overlap, so damage across a window edge is not fixed.
+
+## Sprites
+
+The op library was also tried as a pixel-art sprite denoiser (2026-11-25 onward). That track is still in progress and its code is not in this folder yet; its findings will be added with it.
